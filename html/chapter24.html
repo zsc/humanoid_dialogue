@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="./">
+    <title>第 24 章 评测方法与用户研究</title>
+    <link rel="stylesheet" href="assets/style.css">
+    <link rel="stylesheet" href="assets/highlight.css">
+    <script src="assets/script.js" defer></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$']],
+                displayMath: [['$$', '$$']],
+                processEscapes: false,
+                packages: {'[+]': ['noerrors', 'ams']}
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            },
+            loader: {
+                load: ['[tex]/noerrors', '[tex]/ams']
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>目录</h3>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+            <div class="sidebar-search">
+                <input type="text" id="sidebar-search-input" placeholder="搜索..." autocomplete="off">
+            </div>
+            <div id="tree-container">
+                <nav class="tree-nav" role="tree">
+                    <div class="tree-item " >
+                        <a href="index.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter1.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 1 章 具身多模态对话：定义、边界与目标</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter2.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 2 设计原则与人机交互(HRI)基础</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter3.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 3 系统总体架构与“快/慢环”</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter4.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 4 章 语音感知与健壮性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter5.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 5: 视觉感知与人/物识别</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter6.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 6 章 空间定位与建图</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter7.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第七章 环境与情境感知</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter8.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第八章 多模态表征与对齐</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter9.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 9 章 说话人与身份：动态 ID 映射</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter10.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 10 章 用户模型：偏好、情绪与历史</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter11.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 11  语言理解与指令接地</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter12.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十二章 多方对话与轮次管理</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter13.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章 对话管理与策略学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter14.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 14 章 任务规划与工具调用</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter15.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 15 章 语音合成与韵律表达</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter16.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第16章 表情、凝视与身体语言：从信号到社会粘合剂</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter17.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十三章 对话管理与策略学习</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter18.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十八章 空间语言与视觉对齐</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter19.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第十九章 操作、导航与人类感知协同</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter20.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二十章 自我感知与能力模型</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter21.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 21  记忆、人格与主动性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter22.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 22 不确定性、风险与安全工程</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter23.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 23 章 数据与标注</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item active" >
+                        <a href="chapter24.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 24 章 评测方法与用户研究</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter25.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 25 低延迟架构与可靠性</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter26.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第二十六章 隐私、安全与合规运营</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter27.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第 27 章 家庭与陪护</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter28.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第28章 医疗、教育与公共服务：高风险领域的适应与担当</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter29.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Chapter 29: 商业与零售服务</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="chapter30.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">第三十章 研究前沿与未来趋势</span>
+                        </a>
+                    </div>
+                
+                    <div class="tree-item " >
+                        <a href="CLAUDE.html" class="tree-link">
+                            <span class="tree-icon">📄</span>
+                            <span class="tree-title">Untitled</span>
+                        </a>
+                    </div>
+                </nav>
+            </div>
+        </nav>
+        
+        <main class="content">
+            <article>
+                <h1 id="24">第 24 章 评测方法与用户研究</h1>
+<h2 id="_1">开篇段落</h2>
+<p>如果说前面的章节是关于如何构建一个具身多模态对话系统的“骨架”与“血肉”，那么本章就是赋予它“灵魂”并检验其“品格”的科学与艺术。一个技术上完美的系统，若在真实世界中令人困惑、沮丧或不适，终究是失败的。本章旨在为您提供一个全方位的评测罗盘，指引您穿越从离线指标到用户心智模型的广阔海域。我们将构建一个从底层组件到顶层社会价值的评测金字塔，深入探讨每一层的核心指标、实施方法与解读之道。学习完本章，您将不仅能回答“系统能做什么？”，更能深刻洞察“系统应该做什么？”以及“用户感觉如何？”。这不仅是关于测量，更是关于理解、共情与迭代，是确保您的造物能被人类社会真正接纳的关键所在。</p>
+<h2 id="_2">文字论述</h2>
+<p>评测具身AI系统如同为一位多才多艺的艺术家进行综合评估，既要考量其单项技艺（如绘画技巧、音乐节奏），也要评估其作品的整体感染力与观众的情感共鸣。因此，我们的评测框架必须是一个分层、互补的体系，从客观量化到主观洞察，层层递进。</p>
+<h3 id="241-werder">24.1 自动指标：WER/DER/定位误差/延迟/接地率</h3>
+<p>自动指标构成了评测金字塔的基座。它们是系统健康状况的“生命体征监护仪”，可大规模、高频率地运行，是CI/CD流程中不可或缺的质量门禁。</p>
+<p><strong>语音与语言处理指标</strong>:</p>
+<ul>
+<li>
+<p><strong>词错误率 (Word Error Rate, WER)</strong>: 这是衡量ASR转写精度的基石。
+  $$
+\text{WER} = \frac{S + D + I}{N} = \frac{\text{Substitutions} + \text{Deletions} + \text{Insertions}}{\text{Number of words in Reference}}
+$$
+  然而，对于现代对话系统，单纯的WER具有欺骗性。一个标点符号的错误可能导致LLM的JSON输出格式损坏，而“帮我找下钥匙”和“钥匙在哪”在语义上等价但WER为100%。因此，需要补充：</p>
+</li>
+<li>
+<p><strong>实体错误率 (Entity Error Rate, EER)</strong>: 专用于评估关键信息（如联系人姓名、设备名称、地址）的识别准确率。</p>
+</li>
+<li><strong>语义等价性评估</strong>: 使用预训练语言模型（如BERTScore）来评估转写结果与参考文本之间的语义相似度，弥补WER在同义词、句法变换上的不足。</li>
+<li><strong>说话人分离错误率 (Diarization Error Rate, DER)</strong>: 衡量系统在多人对话中“分清你我他”的能力。其构成包括：</li>
+<li><strong>说话人错误 (Speaker Error)</strong>: 将A的语音错误地标记为B。</li>
+<li><strong>漏检语音 (Missed Speech)</strong>: 存在语音但系统未检测到。</li>
+<li><strong>虚警语音 (False Alarm Speech)</strong>: 没有语音但系统错误地标记了某人说话。
+  DER对于实现流畅的多方交互至关重要，直接影响系统对指令归属的判断。</li>
+</ul>
+<p><strong>定位与建图 (SLAM) 指标</strong>:</p>
+<ul>
+<li><strong>绝对轨迹误差 (Absolute Trajectory Error, ATE)</strong>: 衡量估计轨迹与真实轨迹（通常由VICON、OptiTrack等高精度动作捕捉系统提供）的全局对齐程度。它反映了地图的整体一致性，对于需要长距离导航和全局重定位的任务尤其重要。</li>
+<li><strong>相对位姿误差 (Relative Pose Error, RPE)</strong>: 考察在固定时间或距离间隔内，位姿变化的精确度。它更能反映里程计的漂移情况，对于需要精确局部操作（如抓取）的任务至关重要。</li>
+</ul>
+<p><strong>交互延迟 (Latency) 分解</strong>:
+延迟是用户体验的“隐形杀手”。端到端延迟必须被细粒度地分解和监控，形成“延迟预算”。</p>
+<div class="codehilite"><pre><span></span><code><span class="n">User</span><span class="o">:</span><span class="w">       </span><span class="o">|--</span><span class="w"> </span><span class="s">&quot;Hey Robot&quot;</span><span class="w"> </span><span class="o">--|--</span><span class="w"> </span><span class="s">&quot;find my phone&quot;</span><span class="w"> </span><span class="o">--|</span>
+<span class="n">Timeline</span><span class="o">:</span><span class="w"> </span><span class="o">--</span><span class="n">T0</span><span class="o">----------------</span><span class="n">T1</span><span class="o">--------------------</span><span class="n">T2</span><span class="o">------------------</span><span class="n">T3</span><span class="o">-----------</span><span class="n">T4</span><span class="o">------------</span><span class="n">T5</span><span class="o">-----------&gt;</span>
+<span class="n">System</span><span class="o">:</span>
+<span class="w">            </span><span class="o">|&lt;-</span><span class="n">Wake</span><span class="w"> </span><span class="n">Word</span><span class="w"> </span><span class="n">Lat</span><span class="p">.</span><span class="o">-&gt;|</span><span class="w">                    </span><span class="o">|</span>
+<span class="w">                               </span><span class="o">|&lt;--</span><span class="n">ASR</span><span class="w"> </span><span class="n">Latency</span><span class="o">-----&gt;|</span>
+<span class="w">                                                    </span><span class="o">|&lt;--</span><span class="n">NLU</span><span class="o">/</span><span class="n">Policy</span><span class="w"> </span><span class="n">Lat</span><span class="p">.</span><span class="o">-&gt;|</span>
+<span class="w">                                                                         </span><span class="o">|&lt;--</span><span class="n">TTS</span><span class="w"> </span><span class="n">Lat</span><span class="p">.</span><span class="o">-&gt;|</span>
+<span class="w">                                                                                      </span><span class="o">|&lt;--</span><span class="n">Action</span><span class="w"> </span><span class="n">Lat</span><span class="p">.</span><span class="o">-&gt;|</span>
+
+<span class="n">T0</span><span class="o">:</span><span class="w"> </span><span class="n">Wake</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="n">speech</span><span class="w"> </span><span class="n">starts</span>
+<span class="n">T1</span><span class="o">:</span><span class="w"> </span><span class="n">Wake</span><span class="w"> </span><span class="n">word</span><span class="w"> </span><span class="n">detected</span><span class="p">,</span><span class="w"> </span><span class="n">system</span><span class="w"> </span><span class="n">activates</span><span class="w"> </span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">g</span><span class="p">.,</span><span class="w"> </span><span class="n">LED</span><span class="w"> </span><span class="n">lights</span><span class="w"> </span><span class="n">up</span><span class="p">)</span>
+<span class="n">T2</span><span class="o">:</span><span class="w"> </span><span class="n">User</span><span class="w"> </span><span class="n">command</span><span class="w"> </span><span class="n">speech</span><span class="w"> </span><span class="kd">ends</span>
+<span class="n">T3</span><span class="o">:</span><span class="w"> </span><span class="n">NLU</span><span class="o">/</span><span class="n">Policy</span><span class="w"> </span><span class="kr">module</span><span class="w"> </span><span class="n">receives</span><span class="w"> </span><span class="n">final</span><span class="w"> </span><span class="n">ASR</span><span class="w"> </span><span class="n">transcript</span><span class="w"> </span><span class="kr">and</span><span class="w"> </span><span class="n">produces</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">decision</span>
+<span class="n">T4</span><span class="o">:</span><span class="w"> </span><span class="n">TTS</span><span class="w"> </span><span class="kr">module</span><span class="w"> </span><span class="n">generates</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="kr">first</span><span class="w"> </span><span class="n">audio</span><span class="w"> </span><span class="n">chunk</span><span class="w"> </span><span class="n">for</span><span class="w"> </span><span class="n">verbal</span><span class="w"> </span><span class="n">response</span>
+<span class="n">T5</span><span class="o">:</span><span class="w"> </span><span class="n">Robot</span><span class="s">&#39;s base/manipulator starts moving for the physical action</span>
+
+<span class="s">Key Metrics:</span>
+
+<span class="s">- Wake-to-activation: T1 - T0</span>
+<span class="s">- End-of-speech-to-understanding: T3 - T2</span>
+<span class="s">- End-of-speech-to-verbal-response: T4 - T2</span>
+<span class="s">- End-of-speech-to-physical-action: T5 - T2</span>
+</code></pre></div>
+
+<blockquote>
+<p><strong>Rule-of-thumb</strong>: 对于流畅对话，<code>End-of-speech-to-verbal-response</code> (T4-T2) 应控制在800ms以内。对于需要物理交互的场景，用户对 <code>End-of-speech-to-physical-action</code> (T5-T2) 的容忍度稍高，但超过2-3秒会开始感到系统迟钝。</p>
+</blockquote>
+<p><strong>接地成功率 (Grounding Success Rate)</strong>:
+这是衡量具身智能“言行合一”能力的核心。</p>
+<ul>
+<li><strong>指代接地 (Referential Grounding)</strong>: 用户说“拿桌上那个红色的杯子”，系统需要完成一个复杂的感知-语言对齐链条：分割出所有物体 -&gt; 识别杯子 -&gt; 识别颜色属性 -&gt; 结合空间关系“桌上” -&gt; 唯一确定目标。评估时需要标注视野中所有物体的ID、属性和位置作为真值。</li>
+<li><strong>动作接地 (Action Grounding)</strong>: 评估更复杂，因为动作成功与否是过程性的。例如，“擦干净桌子”的成功不仅是执行了“擦”的动作，还要求桌子最终达到“干净”的状态，这往往需要人工评估或复杂的视觉验证模块。</li>
+</ul>
+<h3 id="242">24.2 任务成功率与路径最优性</h3>
+<p>如果说自动指标是“单元考”，任务成功率就是“综合测验”。它评估系统在真实、完整的用户场景中解决问题的能力。</p>
+<p><strong>任成功率 (Task Success Rate, TSR) 的分级定义</strong>:
+二元的“成功/失败”定义过于粗糙。一个更精细的五级量表能提供更丰富的诊断信息：</p>
+<ul>
+<li><strong>5 (完全成功)</strong>: 系统独立、高效地完成任务，无需任何澄清或帮助。</li>
+<li><strong>4 (瑕不掩瑜)</strong>: 系统独立完成任务，但过程中有小的、不影响结果的瑕疵（如轻微导航绕路、不必要的重复确认）。</li>
+<li><strong>3 (勉强成功)</strong>: 系统最终完成任务，但需要用户多次澄清、重复指令或进行干预。</li>
+<li><strong>2 (部分成功)</strong>: 系统只完成了任务的一部分，或达成了错误的目标（如拿错了杯子）。</li>
+<li><strong>1 (完全失败)</strong>: 系统完全没有理解指令，或在执行过程中因技术故障（如定位丢失、抓取失败）而放弃。</li>
+</ul>
+<p><strong>效率与最优性 (Efficiency &amp; Optimality)</strong>:</p>
+<ul>
+<li><strong>导航效率</strong>: 除了SPL，还可以引入<strong>导航平滑度 (Navigation Smoothness)</strong> 指标，如加速度和角速度的方差。一个路径最短但频繁加减速、转弯的机器人会给周围的人带来不安全感。</li>
+<li><strong>对话效率</strong>: <strong>澄清率 (Clarification Rate)</strong> 是一个双刃剑。高澄清率可能意味着NLU能力弱，但零澄清率也可能意味着系统过于自信，会在不确定的情况下鲁莽行动，导致代价高昂的物理错误。最优策略是在不确定性高时主动澄清。</li>
+<li><strong>多模态效率</strong>: 衡量系统是否有效利用了多模态信息。例如，用户一边说“把那个给我”一边用手指着，系统是直接利用手势信息，还是愚蠢地反问“哪一个？”。</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-thumb</strong>: 设计任务场景时，务必遵循“MECE原则”（Mutually Exclusive, Collectively Exhaustive）。任务集应覆盖高频核心场景、长尾但关键的异常场景、以及专门用于压力测试的边界场景。</p>
+</blockquote>
+<h3 id="243-susrosasnasa-tlx">24.3 主观量表：SUS、RoSAS、NASA-TLX、信任度</h3>
+<p>主观量表是将用户模糊的“感觉”转化为可比较、可分析的数据的桥梁。它们是洞察用户心智模型的核磁共振成像”。</p>
+<ul>
+<li><strong>系统可用性量表 (System Usability Scale, SUS)</strong>: 是一个久经考验的、评估系统易用性的“快筛”工具。它的优点是简单、行业通用，可以方便地将你的系统与其它产品（如智能音箱、手机App）进行横向比较。</li>
+<li><strong>机器人社会吸引力量表 (Robot Social Attractiveness Scale, RoSAS)</strong>: 专为HRI设计，深入探究机器人的“人格魅力”。<ul>
+<li><strong>温暖 (Warmth)</strong>: 评估机器人是否显得友好、善良、有同情心。通过亲切的语调、点头等肯定性身体语言来提升。</li>
+<li><strong>能干 (Competence)</strong>: 评估机器人是否显得智能、高效、可靠。由任务成功率和交互效率决定。</li>
+<li><strong>不适感 (Discomfort)</strong>: 评估机器人是否令人毛骨悚然或感到不安（即“恐怖谷”效应）。过度的拟人化、不自然的动作、侵犯个人空间等都会增加不适感。</li>
+</ul>
+</li>
+<li><strong>NASA任务负荷指数 (NASA-TLX)</strong>: 这是一个多维度的负荷评估工具，含心智需求、体力需求、时间需求、绩效、努力程度和挫折感六个维度。它能精确地告诉你，用户完成任务时究竟是“心累”还是“身累”，为优化交互流程提供精确指导。</li>
+<li><strong>信任度量表 (Trust Scales)</strong>: 信任是长期人机关系的基石。典型的信任量表会包含以下维度：<ul>
+<li><strong>可预测性 (Predictability)</strong>: 机器人的行为是否符合我的预期？</li>
+<li><strong>可靠性 (Reliability)</strong>: 机器人完成任务的成功率有多高？</li>
+<li><strong>能力范围透明度 (Capability Transparency)</strong>: 我是否清楚地知道它能做什么，不能做什么？</li>
+<li><strong>意图透明度 (Intent Transparency)</strong>: 我是否理解它为什么这么做？</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>Rule-of-thumb</strong>: 在进行主观评测时，采用<strong>前后测 (Pre-test/Post-test)</strong> 设计。先让用户填写一份关于对机器人期望的问卷，体验后再填写一份实际感受的问卷。期望与现实的差距（Gap Analysis）往往能揭示最深刻的问题。</p>
+</blockquote>
+<h3 id="244">24.4 多人对话与社交评测协议</h3>
+<p>具身系统是社会性动物，必须在复杂的社交网络中生存。评测协议的设计本身就是一种对社交智能的建模。</p>
+<p><strong>结构化社交剧本 (Structured Social Scenarios)</strong>:
+一个好的剧本应包含：</p>
+<ul>
+<li><strong>角色设定</strong>: 用户A（主人）、用户B（客人）、机器人C（助手）。</li>
+<li><strong>情境</strong>: 主人和客人在客厅聊天，桌上有多种饮料和零食。</li>
+<li><strong>关键测试点 (Key Test Points)</strong>:<ol>
+<li><strong>注意力分配</strong>: A和B交替说话，C的头部/凝视是否恰当地跟随主要说话人。</li>
+<li><strong>指令冲突</strong>: A说“给我一杯水”，同时B说“给我一罐可乐”。C如何响应？（例如：礼貌地表示一次只能服务一人，并询问优先级）。</li>
+<li><strong>社会礼仪</strong>: B打了喷嚏，C是否能做出恰当的反应（如说“保重”，或递上纸巾）。</li>
+<li><strong>指代消解</strong>: A对B说：“你尝尝这个饼干”，然后对C说：“也给他拿一个”。C能否理解两个“他”都指向B。</li>
+</ol>
+</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="w">      </span><span class="o">+----------+</span>
+<span class="w">      </span><span class="o">|</span><span class="w">  </span><span class="n">User</span><span class="w"> </span><span class="n">B</span><span class="w">  </span><span class="o">|</span><span class="w"> </span><span class="o">----</span><span class="w"> </span><span class="p">(</span><span class="n">Speech</span><span class="p">,</span><span class="w"> </span><span class="n">Gaze</span><span class="p">)</span><span class="w"> </span><span class="o">----&gt;</span><span class="w"> </span><span class="o">+----------+</span>
+<span class="w">      </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Guest</span><span class="p">)</span><span class="w">  </span><span class="o">|</span><span class="w">                           </span><span class="o">|</span><span class="w">  </span><span class="n">User</span><span class="w"> </span><span class="n">A</span><span class="w">  </span><span class="o">|</span>
+<span class="w">      </span><span class="o">+----------+</span><span class="w"> </span><span class="o">&lt;------</span><span class="w"> </span><span class="p">(</span><span class="n">Gaze</span><span class="p">)</span><span class="w"> </span><span class="o">---------+</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Host</span><span class="p">)</span><span class="w">   </span><span class="o">|</span>
+<span class="w">            </span><span class="o">^</span><span class="w">                                </span><span class="o">+----------+</span>
+<span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Attention</span><span class="p">,</span><span class="w"> </span><span class="n">Speech</span><span class="p">,</span><span class="w"> </span><span class="n">Action</span><span class="p">)</span><span class="w">          </span><span class="o">^</span>
+
+<span class="w">            </span><span class="o">|</span><span class="w"> </span><span class="p">(</span><span class="n">Attention</span><span class="p">,</span><span class="w"> </span><span class="n">Speech</span><span class="p">,</span><span class="w"> </span><span class="n">Action</span><span class="p">)</span><span class="w">          </span><span class="o">^</span>
+<span class="w">            </span><span class="o">|</span><span class="w">                                      </span><span class="o">|</span>
+<span class="w">      </span><span class="o">+-----------+</span><span class="w">                                </span><span class="o">|</span>
+<span class="w">      </span><span class="o">|</span><span class="w">   </span><span class="n">Robot</span><span class="w">   </span><span class="o">|</span><span class="w"> </span><span class="o">-------------------------------</span>
+
+<span class="w">      </span><span class="o">+-----------+</span>
+</code></pre></div>
+
+<p><strong>社交评测指标</strong>:</p>
+<ul>
+<li><strong>群体公平性 (Group Fairness)</strong>: 在多次交互中，机器人是否给予了在场每个人大致均等的回应机会。</li>
+<li><strong>打断处理策略评估</strong>: 评估机器人处理打断的优雅程度：是粗暴地中止当前任务，还是能礼貌地请求用户等待，或是在处理完打断后恢复原任务。</li>
+</ul>
+<h3 id="245-wizard-of-oz">24.5 现场实验与 Wizard-of-Oz</h3>
+<p>实验室是无菌舱，真实世界是热带雨林。只有将系统置于真实环境中，才能发现那些环境、社会和文化因素交织而成的复杂问题。</p>
+<p><strong>“绿野仙踪”法 (Wizard-of-Oz, WoZ) 的高级应用</strong>:
+WoZ不仅是早期原型测试工具，更是强大的研究手段。</p>
+<ul>
+<li><strong>A/B 测试不同的人格</strong>: 让同一个“巫师”分别扮演一个“严肃高效”和一个“幽默风趣”的机器人人格，通过主观量表来评估用户对不同人格的偏好。</li>
+<li><strong>探索AI的能力边界</strong>: 让“巫师”故意模拟一些AI常见的错误（如NLU误解、感知失败），观察用户如何反应和修复，从而为设计更鲁棒的错误恢复策略提供依据。</li>
+<li><strong>技术实现</strong>: 现代WoZ系统通常是一个Web界面，左边实时显示机器人的第一视角视频、麦克风阵列拾音、SLAM地图等信息，右边是预设的回答模板和自由文本输入框，供“巫师”快速响应。</li>
+</ul>
+<h3 id="246">24.6 长期纵向研究与留存/流失分析</h3>
+<p>一次性的交互体验如同初次约会，而长期关系的好坏则需要时间来检验。纵向研究关注的是人机关系如何随时间演变。</p>
+<ul>
+<li><strong>适应与习惯形成 (Adaptation &amp; Habituation)</strong>: 用户是否会调整自己的说话方式以更好地适应机器人？机器人是否能学习用户的偏好和习惯，形成个性化的互动模式？这些是纵-向研究的核心议题。</li>
+<li><strong>关系阶段模型</strong>:<ol>
+<li><strong>新奇期 (Novelty Phase)</strong>: 交互频率高，用户充满探索欲，容忍度高。</li>
+<li><strong>失望期 (Disillusionment Phase)</strong>: 新鲜感褪去，系统的局限性开始凸显，交互频率下降，流失风险最高。</li>
+<li><strong>整合期 (Integration Phase)</strong>: 如果系统能度过失望期，用户会找到其核心价值，将其稳定地整合进日常生活或工作流中。</li>
+</ol>
+</li>
+<li><strong>数据驱动的洞察</strong>:<ul>
+<li><strong>日志分析</strong>: 通过分析长时间的交互日志，可以发现哪些功能被频繁使用，哪些被完全忽略。可以构建用户行为序列模型，预测流失风险。</li>
+<li><strong>定期访谈/日记</strong>: 每隔一段时间（如每周、每月）用户进行深度访谈，或让他们记录使用日记，捕捉那些无法从日志中看出的态度和情感变化。</li>
+</ul>
+</li>
+</ul>
+<h2 id="_3">本章小结</h2>
+<p>本章系统地阐述了具身多模态对话系统的评测哲学与实践方法，构建了一个从底层技术到顶层价值的综合评估框架。</p>
+<ul>
+<li><strong>评测哲学</strong>: 评测不是为了获得一个分数，而是为了驱动迭代。它是一个持续的、多维度的诊断过程，必须将客观的性能数据与主观的用户体验紧密结合。</li>
+<li><strong>评测金字塔</strong>:<ul>
+<li><strong>基座 (自动指标)</strong>: WER/DER, ATE/RPE, Latency, Grounding Rate。确保系统核心技术组件的健康与效率。</li>
+<li><strong>中层 (任务级评估)</strong>: 分级的TSR, 效率/最优性指标。衡量系统在真实场景中“把事办成”的能力。</li>
+<li><strong>顶层 (体验级研究)</strong>: SUS, RoSAS, NASA-TLX等主观量表。探究用户的感受、认知负荷与信任度。</li>
+<li><strong>贯穿各层 (高级方法)</strong>: 通过结构化的多人社交剧本、WoZ实验、场部署和长期纵向研究，探索系统的社会适应性与长期价值。</li>
+</ul>
+</li>
+<li><strong>核心洞察</strong>: 一个成功的具身AI，其评测体系本身就需要是“多模态”的——融合定量与定性、短期与长期、实验室与真实世界的数据，才能描绘出一幅完整的用户价值图景。</li>
+</ul>
+<h2 id="gotchas">常见陷阱与错误 (Gotchas)</h2>
+<ol>
+<li><strong>“平均用户”陷阱 (The "Average User" Fallacy)</strong>: 将所有用户数据汇总，得出一个平均满意度分数，这可能会掩盖严重的问题。例如，系统可能让80%的用户轻微满意，但让20%的特定人群（如老年人、儿童）完全无法使用。<strong>调试技巧</strong>: 进行用户分群分析（Segmentation），分别考察不同用户群体的核心指标。确保系统对关键用户群体的可用性。</li>
+<li><strong>实验室纯净环境偏见 (Sterile Lab Environment Bias)</strong>: 在声学条件完美的实验室里，ASR的WER可能低于5%，但在充满回声、电视背景音的客厅里可能飙升到40%。<strong>调试技巧</strong>: 建立一个“真实世界噪音与干扰库”，在CI流程中持续用带噪数据对系统进行回归测试。在物理测试中，主动引入常见的干扰源（如播放音乐、人员走动）。</li>
+<li><strong>不设防的Wizard-of-Oz实验 (Unguarded WoZ Study)</strong>: 巫师过于“聪明”，能理解一切模糊指令，导致设计师基于一个不切实际的“完美AI”来设计交互流程，这个设计在对接到真实AI模型后会立刻崩溃。<strong>调试技巧</strong>: 为巫师制定明确的“扮演规则”，例如：引入固定的响应延迟、限制其只能使用预设的知识库、在面对模糊指令时必须使用固定的澄清话术。</li>
+<li><strong>一次性评测的短视 (The Short-sightedness of One-shot Evaluation)</strong>: 产品发布前进行了一次大规模用户测试，获得了极佳反馈。但发布后，用户新鲜感消失，发现系统缺乏长期价值，导致留存率断崖式下跌。<strong>调试技巧</strong>: 在产品路线图中，将长期纵向研究作为一等公民。布最小可行性产品（MVP）后，立即招募一小批种子用户进行长期跟踪，他们的反馈是指导后续迭代最宝贵的资源。</li>
+<li><strong>忽略失败的价值 (Ignoring the Value of Failure)</strong>: 评测报告只关注任务成功率，而对失败案例的分析一笔带过。然而，失败的方式比成功本身更能揭示系统的深层次问题。<strong>调试技巧</strong>: 建立一个“失败案例博物馆”（Failure Museum）。对每一个失败的任务录屏和日志进行详细的根本原因分析（Root Cause Analysis），归类（如感知失败、理解失败、规划失败、执行失败），并将其转化为具体的工程任务。</li>
+<li><strong>同意的假象 (The Illusion of Consent)</strong>: 在用户研究开始前，让用户快速勾选一个长篇大论的法律条款。用户实际上并未完全理解数据将如何被使用，尤其是在有视频录制的情况下。<strong>调试技巧</strong>: 设计“分层同意书”。第一层用大白话和图表演示核心信息（录什么存多久、谁能看）。第二层提供详细的法律文本。在实验过程中，当敏感数据（如正脸视频）将被采集时，通过机器人的语音或界面进行实时提醒。赋予用户随时查看、删除自己数据的权利。</li>
+</ol>
+            </article>
+            
+            <nav class="page-nav"><a href="chapter23.html" class="nav-link prev">← 第 23 章 数据与标注</a><a href="chapter25.html" class="nav-link next">Chapter 25 低延迟架构与可靠性 →</a></nav>
+        </main>
+    </div>
+</body>
+</html>
